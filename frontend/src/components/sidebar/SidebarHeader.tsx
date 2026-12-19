@@ -10,7 +10,7 @@ export function SidebarHeader() {
     <div className="flex items-center justify-between px-3 py-4">
       {!collapsed && (
         <span className="font-display text-xl tracking-tight text-text-primary select-none">
-          MindMend
+          CogniChat
         </span>
       )}
       <Button

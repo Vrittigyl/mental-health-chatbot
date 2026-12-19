@@ -1,7 +1,7 @@
-# MindMend
+# CogniChat
 
 A responsive chat UI shell (sidebar + chat area) built to match the reference
-screenshot, rebranded as "MindMend".
+screenshot, rebranded as "CogniChat".
 
 ## Stack
 - React + TypeScript (Vite)

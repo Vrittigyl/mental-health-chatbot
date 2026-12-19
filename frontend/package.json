@@ -1,5 +1,5 @@
 {
-  "name": "mindmend",
+  "name": "CogniChat",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -20,6 +20,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@rolldown/binding-darwin-arm64": "^1.2.7",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
