@@ -45,17 +45,33 @@ class GemmaSummarizer:
 
         # Instruct prompt format
         prompt = (
-            "You are a helpful medical AI assistant. "
-            "Use ONLY the following provided context from medical textbooks and Reddit discussions "
-            "to answer the user's question accurately.\n\n"
+            "You are a compassionate and helpful mental health support assistant. "
+            "Answer the user's question using the provided context. "
+            "Prioritize reliable medical textbook information over Reddit opinions.\n\n"
+
             f"Context:\n{context_text}\n\n"
         )
         if history_text and history_text.strip():
             prompt += f"Previous Conversation History (same thread):\n{history_text.strip()}\n\n"
 
         prompt += (
-            f"Question: {query}\n\n"
-            "Answer:"
+            f"User's Question:\n{query}\n\n"
+
+            "Response Guidelines:\n"
+            "- Keep the response concise, around 100-150 words.\n"
+            "- Use simple, natural and conversational language.\n"
+            "- Address the user's main concern directly.\n"
+            "- Be empathetic without excessive reassurance.\n"
+            "- Give 1-2 practical suggestions when relevant.\n"
+            "- Avoid unnecessary medical terminology.\n"
+            "- Do not repeat information unnecessarily.\n"
+            "- Never diagnose or make unsupported medical claims.\n"
+            "- If the context is insufficient, acknowledge it.\n"
+            "- Recommend professional help when appropriate.\n"
+            "- Avoid headings and bullet points unless necessary.\n"
+            "- Do not add generic introductions or conclusions.\n\n"
+
+            "Write a concise, helpful response suitable for a real conversation."
         )
 
         print("\n  [Summarizer] Asking Ollama for the answer...")
@@ -65,7 +81,11 @@ class GemmaSummarizer:
             data = json.dumps({
                 "model": self.model_name,
                 "prompt": prompt,
-                "stream": True  # Stream the response token-by-token!
+                "stream": True,  # Stream the response token-by-token!
+                "options": {
+                    "num_predict": 200,
+                    "temperature": 0.5
+                }
             }).encode('utf-8')
 
             req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})

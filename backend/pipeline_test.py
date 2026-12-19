@@ -60,12 +60,12 @@ try:
 
     from metrics.cause_bosch.extract import CauseEffectExtractor
 
+    project_root = os.path.abspath(os.path.join(base_dir, ".."))
+    model_path = project_root if os.path.exists(os.path.join(project_root, "model.pt")) else base_dir
+
     cause_extractor = CauseEffectExtractor(
-
-        model_dir=".",
-
+        model_dir=model_path,
         base_model_name="roberta-large",
-
     )
 
 except ImportError as e:

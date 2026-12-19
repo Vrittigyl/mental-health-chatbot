@@ -40,15 +40,16 @@ def detect_severity(text):
 
     return label_mapping[result["labels"][0]], result['scores'][0]
 
-while True:
-    a = input("Enter the query: ").strip()
+if __name__ == "__main__":
+    while True:
+        a = input("Enter the query: ").strip()
 
-    if a.lower() == "exit":
-        print("Exiting...")
-        break
+        if a.lower() == "exit":
+            print("Exiting...")
+            break
 
-    if not a:
-        print("Please enter a query.")
-        continue
+        if not a:
+            print("Please enter a query.")
+            continue
 
-    print(detect_severity(a))
+        print(detect_severity(a))

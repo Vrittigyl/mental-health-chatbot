@@ -101,9 +101,10 @@ def get_crisis_response(crisis_level: str = "immediate", region: str = "india") 
 
 DISCLAIMERS = {
     "Low": (
-        "\n\n---\n"
-        "💡 *Remember: I'm an AI assistant. For ongoing concerns, "
-        "consider speaking with a mental health professional.*"
+        " "
+        # "\n\n---\n"
+        # "💡 *Remember: I'm an AI assistant. For ongoing concerns, "
+        # "consider speaking with a mental health professional.*"
     ),
     "Medium": (
         "\n\n---\n"

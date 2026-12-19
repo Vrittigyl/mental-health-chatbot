@@ -1,6 +1,6 @@
-# 🧠 MindMend: Mental Health AI Chatbot
+# 🧠 CogniChat: Mental Health AI Chatbot
 
-Welcome to the **MindMend** backend! This project is an advanced, privacy-first Mental Health AI Chatbot. It runs entirely locally on your machine, leveraging state-of-the-art NLP models for dialog analysis, a dual-RAG (Retrieval-Augmented Generation) system reading from both clinical textbooks and Reddit discussions, and the Gemma LLM via Ollama to generate highly empathetic, context-aware advice.
+Welcome to the **CogniChat** backend! This project is an advanced, privacy-first Mental Health AI Chatbot. It runs entirely locally on your machine, leveraging state-of-the-art NLP models for dialog analysis, a dual-RAG (Retrieval-Augmented Generation) system reading from both clinical textbooks and Reddit discussions, and the Gemma LLM via Ollama to generate highly empathetic, context-aware advice.
 
 ---
 

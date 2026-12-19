@@ -9,12 +9,17 @@ Change a value here and every module picks it up automatically.
 import os
 
 # ── Project Root ──
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = os.path.dirname(BACKEND_DIR)
 
 # ── Data Paths ──
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+_root_data = os.path.join(PROJECT_ROOT, "data")
+_backend_data = os.path.join(BACKEND_DIR, "data")
+DATA_DIR = _root_data if os.path.exists(_root_data) else _backend_data
+
 REDDIT_RAW_DIR = os.path.join(DATA_DIR, "reddit", "raw")
-REDDIT_OUTPUT_DIR = os.path.join(DATA_DIR, "reddit", "processed", "bert")
+_bert_dir = os.path.join(DATA_DIR, "reddit", "processed", "bert")
+REDDIT_OUTPUT_DIR = _bert_dir if os.path.exists(_bert_dir) else DATA_DIR
 REDDIT_KEYBERT_OUTPUT_DIR = os.path.join(DATA_DIR, "reddit", "processed", "keybert")
 
 # ── Embedding Model ──
